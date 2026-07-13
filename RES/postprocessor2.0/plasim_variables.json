@@ -1,0 +1,426 @@
+{
+    "mld": {"code": 110, "description": "Mixed Layer Depth", "units": "[m]"},
+    "sg": {"code": 129, "description": "Surf. Geopotential Orography", "units": "[m2/s2]"},
+    "ta": {"code": 130, "description": "Temperature", "units": "[K]"},
+    "ua": {"code": 131, "description": "Zonal Wind", "units": "[m/s]"},
+    "va": {"code": 132, "description": "Meridional Wind", "units": "[m/s]"},
+    "hus": {"code": 133, "description": "Specific Humidity", "units": "[kg/kg]"},
+    "ps": {"code": 134, "description": "Surface Pressure", "units": "[hPa]"},
+    "wap": {"code": 135, "description": "Vertical Pressure Velocity", "units": "[Pa/s]"},
+    "wa": {"code": 137, "description": "Vertical Wind", "units": "[m/s]"},
+    "zeta": {"code": 138, "description": "Vorticity", "units": "[1/s]"},
+    "ts": {"code": 139, "description": "Surface Temperature", "units": "[K]"},
+    "mrso": {"code": 140, "description": "Soil Wetness", "units": "[m]"},
+    "snd": {"code": 141, "description": "Snow Depth", "units": "[m]"},
+    "prl": {"code": 142, "description": "Large Scale Precipitation", "units": "[m/s]"},
+    "prc": {"code": 143, "description": "Convective Precipitation", "units": "[m/s]"},
+    "prsn": {"code": 144, "description": "Snow Fall", "units": "[m/s]"},
+    "bld": {"code": 145, "description": "Boundary Layer Dissipation", "units": "[W/m**2]"},
+    "hfss": {"code": 146, "description": "Surface Sensible Heat Flux", "units": "[W/m**2]"},
+    "hfls": {"code": 147, "description": "Surface Latent Heat Flux", "units": "[W/m**2]"},
+    "stf": {"code": 148, "description": "Streamfunction", "units": "[m**2/s]"},
+    "psi": {"code": 149, "description": "Velocity Potential", "units": "[m**2/s]"},
+    "psl": {"code": 151, "description": "Mean Sea Level Pressure", "units": "[hPa]"},
+    "pl": {"code": 152, "description": "Log Surface Pressure", "units": "[1]"},
+    "d": {"code": 155, "description": "Divergence", "units": "[1/s]"},
+    "zg": {"code": 156, "description": "Geopotential Height", "units": "[m]"},
+    "hur": {"code": 157, "description": "Relative Humidity", "units": "[%]"},
+    "tps": {"code": 158, "description": "Tendency of Surface Pressure", "units": "[Pa/s]"},
+    "u3": {"code": 159, "description": "ustar **3", "units": "[m**3/s**3]"},
+    "mrro": {"code": 160, "description": "Surface Runoff", "units": "[m/s]"},
+    "clw": {"code": 161, "description": "Liquid Water Content", "units": "[kg/kg]"},
+    "cl": {"code": 162, "description": "Cloud Cover", "units": "[0-1]"},
+    "tcc": {"code": 163, "description": "Total Cloud Cover", "units": "[0-1]"},
+    "clt": {"code": 164, "description": "Total Cloud Cover (Mean)", "units": "[0-1]"},
+    "uas": {"code": 165, "description": "Eastward Wind 10m", "units": "[m/s]"},
+    "vas": {"code": 166, "description": "Northward Wind 10m", "units": "[m/s]"},
+    "tas": {"code": 167, "description": "Temperature at 2m", "units": "[K]"},
+    "td2m": {"code": 168, "description": "Dew Point Temperature at 2m", "units": "[K]"},
+    "tsa": {"code": 169, "description": "Surface Temperature Accumulated", "units": "[K]"},
+    "tsod": {
+          "code": "170",
+          "information": "Deep Soil Temperature",
+          "units": "[K]"
+        },
+    "dsw": {
+        "code": "171",
+        "information": "Deep Soil Wetness",
+        "units": "[1]"
+    },
+    "lsm": {
+        "code": "172",
+        "information": "Land Sea Mask",
+        "units": "[0-1]"
+    },
+    "z0": {
+        "code": "173",
+        "information": "Surface Roughness",
+        "units": "[m]"
+    },
+    "alb": {
+        "code": "174",
+        "information": "Surface Albedo",
+        "units": "[1]"
+    },
+    "as": {
+        "code": "175",
+        "information": "Surface Albedo",
+        "units": "[1]"
+    },
+    "rss": {
+        "code": "176",
+        "information": "Surface Solar Radiation",
+        "units": "[W/m2]"
+    },
+    "rls": {
+        "code": "177",
+        "information": "Surface Thermal Radiation",
+        "units": "[W/m2]"
+    },
+    "rst": {
+        "code": "178",
+        "information": "Top Solar Radiation",
+        "units": "[W/m2]"
+    },
+    "rlut": {
+        "code": "179",
+        "information": "Top Thermal Radiation",
+        "units": "[W/m2]"
+    },
+    "tauu": {
+        "code": "180",
+        "information": "U-Stress",
+        "units": "[Pa]"
+    },
+    "tauv": {
+        "code": "181",
+        "information": "V-Stress",
+        "units": "[Pa]"
+    },
+    "evap": {
+        "code": "182",
+        "information": "Evaporation",
+        "units": "[m/s]"
+    },
+    "tso": {
+        "code": "183",
+        "information": "Soil Temperature",
+        "units": "[K]"
+    },
+    "wsoi": {
+        "code": "184",
+        "information": "Soil Wetness",
+        "units": "[1]"
+    },
+    "vegc": {
+        "code": "199",
+        "information": "Vegetation Cover",
+        "units": "[0-1]"
+    },
+    "tasmax": {
+        "code": "201",
+        "information": "Maximum daily 2m temperature",
+        "units": "[K]"
+    },
+    "tasmin": {
+        "code": "202",
+        "information": "Minimum daily 2m temperature",
+        "units": "[K]"
+    },
+    "rsut": {
+        "code": "203",
+        "information": "Top Solar Radiation Upward",
+        "units": "[W/m2]"
+    },
+    "ssru": {
+        "code": "204",
+        "information": "Surface Solar Radiation Upward",
+        "units": "[W/m2]"
+    },
+    "stru": {
+        "code": "205",
+        "information": "Surface Therm Radiation Upward",
+        "units": "[W/m2]"
+    },
+    "tso2": {
+        "code": "207",
+        "information": "Soil Temperature Level 2",
+        "units": "[K]"
+    },
+    "tso3": {
+        "code": "208",
+        "information": "Soil Temperature Level 3",
+        "units": "[K]"
+    },
+    "tso4": {
+        "code": "209",
+        "information": "Soil Temperature Level 4",
+        "units": "[K]"
+    },
+    "sic": {
+        "code": "210",
+        "information": "Sea Ice Cover",
+        "units": "[0-1]"
+    },
+    "sit": {
+        "code": "211",
+        "information": "Sea Ice Thickness",
+        "units": "[m]"
+    },
+    "vegf": {
+        "code": "212",
+        "information": "Forest Cover",
+        "units": "[0-1]"
+    },
+    "snm": {
+        "code": "218",
+        "information": "Snow Melt",
+        "units": "[m/s]"
+    },
+    "sndc": {
+        "code": "221",
+        "information": "Snow Depth Change",
+        "units": "[m/s]"
+    },
+    "dwmax": {
+        "code": "229",
+        "information": "Field capacity",
+        "units": "[1]"
+    },
+    "prw": {
+        "code": "230",
+        "information": "Vert. Integrated Spec. Hum.",
+        "units": "[kg/m2]"
+    },
+    "glac": {
+        "code": "232",
+        "information": "Glacier Cover",
+        "units": "[0-1]"
+    },
+    "tsn": {
+        "code": "238",
+        "information": "Snow temperature",
+        "units": "[K]"
+    },
+    "spd": {
+        "code": "259",
+        "information": "Wind Speed",
+        "units": "[m/s]"
+    },
+    "pr": {
+        "code": "260",
+        "information": "Total Precipitation",
+        "units": "[m/s]"
+    },
+    "ntr": {
+        "code": "261",
+        "information": "Net Top Radiation",
+        "units": "[W/m2]"
+    },
+    "nbr": {
+        "code": "262",
+        "information": "Net Bottom Radiation",
+        "units": "[W/m2]"
+    },
+    "hfns": {
+        "code": "263",
+        "information": "Net Heat Flux",
+        "units": "[W/m2]"
+    },
+    "wfn": {
+        "code": "264",
+        "information": "Net Water Flux",
+        "units": "[m/s]"
+    },
+    "dpdx": {
+        "code": "273",
+        "information": "d(ps)/dx",
+        "units": "[Pa/m]"
+    },
+    "dpdy": {
+        "code": "273",
+        "information": "d(ps)/dy",
+        "units": "[Pa/m]"
+    },
+    "hlpr": {
+        "code": "277",
+        "information": "Half level pressure",
+        "units": "[Pa]"
+    },
+    "flpr": {
+        "code": "278",
+        "information": "Full level pressure",
+        "units": "[Pa]"
+    },
+    "heata": {
+        "code": "701",
+        "information": "Flux from the atmosphere",
+        "units": "[W/m2]"
+    },
+    "ofluxa": {
+        "code": "702",
+        "information": "Flux from the ocean",
+        "units": "[W/m2]"
+    },
+    "tsfluxa": {
+        "code": "703",
+        "information": "Flux to warm/cool ice/snow",
+        "units": "[W/m2]"
+    },
+    "smelta": {
+        "code": "704",
+        "information": "Flux for snow melt",
+        "units": "[W/m2]"
+    },
+    "imelta": {
+        "code": "705",
+        "information": "Flux used for ice melt",
+        "units": "[W/m2]"
+    },
+    "cfluxa": {
+        "code": "706",
+        "information": "Flux to the ocean",
+        "units": "[W/m2]"
+    },
+    "fluxca": {
+        "code": "707",
+        "information": "Cond. heatflux",
+        "units": "[W/m2]"
+    },
+    "qmelta": {
+        "code": "708",
+        "information": "Res flux to ice",
+        "units": "[W/m2]"
+    },
+    "xflxicea": {
+        "code": "709",
+        "information": "Flux correction",
+        "units": "[W/m2]"
+    },
+    "icec": {
+        "code": "710",
+        "information": "Ice cover",
+        "units": "[0-1]"
+    },
+    "iced": {
+        "code": "711",
+        "information": "Ice thickness",
+        "units": "[m]"
+    },
+    "scflxa": {
+        "code": "712",
+        "information": "Flux from snow -> ice conversion",
+        "units": "[W/m2]"
+    },
+    "cfluxra": {
+        "code": "713",
+        "information": "Flux for limiting ice to xmaxd",
+        "units": "[W/m2]"
+    },
+    "cfluxna": {
+        "code": "714",
+        "information": "Flux due to neg. ice",
+        "units": "[W/m2]"
+    },
+    "tsml": {
+        "code": "739",
+        "information": "Surface temperature",
+        "units": "[K]"
+    },
+    "zsnow": {
+        "code": "741",
+        "information": "Snow depth",
+        "units": "[m h2o]"
+    },
+    "sst": {
+        "code": "769",
+        "information": "Sea surface temperature",
+        "units": "[K]"
+    },
+    "ls": {
+        "code": "772",
+        "information": "Land sea mask",
+        "units": "[0-1]"
+    },
+    "clicec2": {
+        "code": "790",
+        "information": "Climatological ice cover",
+        "units": "[0-1]"
+    },
+    "cliced2": {
+        "code": "791",
+        "information": "Climatological ice thickness",
+        "units": "[m]"
+    },
+    "icecc": {
+        "code": "792",
+        "information": "Ice cover computed prognostically",
+        "units": "[frac.]"
+    },
+    "cpmea": {
+        "code": "794",
+        "information": "Fresh water (p-e) for LSG",
+        "units": "[m/s]"
+    },
+    "croffa": {
+        "code": "795",
+        "information": "Runoff for LSG",
+        "units": "[m/s]"
+    },
+    "stoia": {
+        "code": "796",
+        "information": "Snow converted to ice",
+        "units": "[m h2o]"
+    },
+    "heataml": {
+        "code": "901",
+        "information": "Heat flux from atm/ice",
+        "units": "[W/m2]"
+    },
+    "ifluxa": {
+        "code": "902",
+        "information": "Heat flux into ice",
+        "units": "[W/m2]"
+    },
+    "fssta": {
+        "code": "903",
+        "information": "Flux correction",
+        "units": "[W/m2]"
+    },
+    "dssta": {
+        "code": "904",
+        "information": "Vertical diffusion",
+        "units": "[m2/s]"
+    },
+    "qhda": {
+        "code": "905",
+        "information": "Horizontal diffusion",
+        "units": "[m2/s]"
+    },
+    "fldoa": {
+        "code": "906",
+        "information": "Flux from deep ocean (LSG)",
+        "units": "[W/m2]"
+    },
+    "icecml": {
+        "code": "910",
+        "information": "Sea ice cover",
+        "units": "[0-1]"
+    },
+    "sstml": {
+        "code": "939",
+        "information": "SST (ML ocean temperature)",
+        "units": "[K]"
+    },
+    "lsml": {
+        "code": "972",
+        "information": "Land-sea mask",
+        "units": "[1]"
+    },
+    "clsst": {
+        "code": "990",
+        "information": "Climatological SST",
+        "units": "[K]"
+    }
+      
+}

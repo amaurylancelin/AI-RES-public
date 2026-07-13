@@ -1,0 +1,142 @@
+--- plasim.f90_normal	2024-08-27 15:26:56.358517211 +0200
++++ plasim.f90_kick	2024-08-27 15:26:56.366517083 +0200
+@@ -320,6 +320,15 @@
+       call mpscsp(sak,sakpp,NLEV)
+       call mpbcrn(sigh  ,NLEV)
+ 
++!************************************************************!
++!     broadcast and scatter parameters for noisy restart     !
++!     added by francesco.ragone@ens-lyon.fr on 12/01/2019    !
++
++      call mpbci(kickrestart)
++      call mpbcr(epsrestart)
++
++!************************************************************! 
++
+ !     Copy some calendar variables to calmod
+ 
+       call calini(n_days_per_month,n_days_per_year,n_start_step,ntspd &
+@@ -380,6 +389,20 @@
+          call initfd
+       endif
+ 
++!**************************************!
++!     call noisy restart. added by     !
++!     francesco.ragone@ens-lyon.fr     !
++!     on 12/01/2019.                   !
++
++      if (mypid == NROOT) then
++         if (kickrestart > 0) then
++             call initrandomrestart
++             call noiserestart
++         endif
++      endif      
++
++!**************************************!
++
+       if (mypid == NROOT) then
+          if (noutput > 0) call outini    ! Open output file <plasim_output>
+       endif
+@@ -977,8 +1000,10 @@
+                    , tdissd  , tdissz  , tdisst  , tdissq  , tgr        &
+                    , psurf                                              &
+                    , restim  , t0      , tfrc                           &
+-                   , sigh    , nenergy , nener3d , nsponge , dampsp
+-!
++                   , sigh    , nenergy , nener3d , nsponge , dampsp     &
++                   , kickrestart, epsrestart ! added on 12/01/2019 by
++                                             ! francesco.ragone@ens-lyon.fr
++! 
+ !     preset namelist parameter according to model set up
+ !
+       if (NLEV==10) then
+@@ -1614,6 +1639,89 @@
+       return
+       end
+ 
++!     ============================
++!     SUBROUTINE INITRANDOMRESTART
++!     ============================
++
++      subroutine initrandomrestart
++      use pumamod
++      integer :: i, clock
++
++!     Set random number generator seed
++
++      call random_seed(size=nseedlen)
++!      allocate(meed(nseedlen))
++
++!     Take seed from namelist parameter 'SEED' ?
++
++      if (seed(1) /= 0) then
++         meed(:) = 0
++         i = nseedlen
++         if (i > 8) i = 8
++         meed(1:i) = seed(1:i)
++      else
++         call system_clock(count=clock)
++         meed(:) = clock + 37 * (/(i,i=1,nseedlen)/)
++      endif
++      call random_seed(put=meed)
++      return
++      end
++
++
++!     ============================
++!     SUBROUTINE NOISERESTART
++!     added on 12/01/2019 by
++!     francesco.ragone@ens-lyon.fr
++!     ============================
++
++      subroutine noiserestart
++      use pumamod
++
++!     if kickrestart is set to 1 or 2
++!     adds white noise perturbation to ln(surface pressure)
++!     balanced initial state at t=0.
++!     for kickrestart=2, the white noise pertubation is
++!     symmetric to the equator
++!     epsrestart sets magnitude of the noise
++
++      itp1 = NTP1 ! Suppress compiler warnings for T1
++      if (itp1 <= 2 .and. kickrestart > 2) kickrestart = 0 ! for T1
++      zscale=epsrestart/sqrt(2.0)
++
++      write(nud,'(/," *****************************************")')
++      if (kickrestart == 1) then
++         jsp1=2*NTP1+1
++         do jsp=jsp1,NRSP
++            call random_number(zrand)
++            if (mrpid > 0) zrand = zrand + mrpid * 0.01
++            sp(jsp)=sp(jsp)+zscale*(zrand-0.5)
++         enddo
++         write(nud,'(" *     White noise added (KICKRESTART = 1)      *")')
++      elseif (kickrestart == 2) then
++         jr=2*NTP1-1
++         do jm=1,NTRU
++            do jn=jm,NTRU
++               jr=jr+2
++               ji=jr+1
++               if (mod(jn+jm,2) == 0) then
++                  call random_number(zrand)
++                  if (mrpid > 0) zrand = zrand + mrpid * 0.01
++                  sp(jr)=sp(jr)+zscale*(zrand-0.5)
++                  sp(ji)=sp(ji)+zscale*(zrand-0.5)
++               endif
++            enddo
++         enddo
++         write(nud,'(" * Symmetric white noise added (KICKRESTART=2) *")')
++      elseif (kickrestart == 3) then
++         sp(2*itp1+3) = zscale
++         sp(2*itp1+4) = zscale * 0.5
++         write(nud,'(" *  Mode sp(1,1) disturbed (KICKRESTART = 3)    *")')
++      endif
++      write(nud,'(" *****************************************")')
++      return
++      end
++
++
+ !     ================
+ !     SUBROUTINE SETZT
+ !     ================

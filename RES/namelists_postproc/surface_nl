@@ -1,0 +1,7 @@
+VTYPE = S,
+HTYPE = Grid,
+MODLEV = 10,9,8,7,6,5,4,3,2,1,0
+MEAN=0,
+NetCDF=1,
+CODE=129,139,152,167,172,173,178,203,210
+#Does not include surface winds (165,166), deep soil wentness (171) 

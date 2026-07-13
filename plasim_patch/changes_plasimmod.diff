@@ -1,0 +1,17 @@
+--- plasimmod.f90_normal	2024-08-27 15:26:56.367517067 +0200
++++ plasimmod.f90_kick	2024-08-27 15:26:56.357517227 +0200
+@@ -141,7 +141,13 @@
+       integer :: ndatim(7)       =      -1 ! date & time array
+       real    :: tmstart         =     0.0 ! start of run
+ 
+-      
++!     ************************************************
++!     * Global Scalars For Noisy Restarts - added by *
++!     * francesco.ragone@ens.lyon.fr on 12/01/2019   *
++!     ************************************************
++
++      integer :: kickrestart     =  1       ! add noise at restart for kickrestart > 0
++      real :: epsrestart         =  0.0001  ! amplitude for noise at restart
+ 
+ !     **************************
+ !     * Global Integer Scalars *

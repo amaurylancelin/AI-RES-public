@@ -1,0 +1,23 @@
+postprocess: &postprocess
+  sg_filepath: '/path/to/home/sg.nc'
+  upper_air_variables: ["ta", "ua", "va", "hus"]
+  upper_air_codes: [130, 131, 132, 133]
+  surface_variables: ["ts", "tas", "pl", "pr_6h", "mrso", "mrro", "evap", "snm", "sndc", "sg", "z0", "lsm", "snd"]
+  surface_codes: [139, 167, 152, 0, 140, 160, 182, 218, 221, 129, 173, 172, 141]
+  from_srv: True
+  compute_geopotential: True
+  interpolate: True
+  #input_file: '/path/to/scratch/PLASIM/data/sim51/raw_data/MOST.10000'
+  input_dir: '/path/to/scratch/PLASIM/data/sim51/raw_data/yearly'
+  save_dir: '/path/to/scratch/PLASIM/data/training_data'
+  pumaburner_script: '/path/to/work/PLASIM/postprocessor/run_burn.sh'
+  accumulate_precip: True
+  days_per_file: 1
+  use_common_format: True
+  level_name: 'lev'
+  #pressure_levels: [50., 100., 150., 200., 250., 300., 400., 500., 600., 700., 850., 925., 1000.]
+  lon_name: 'lon'
+  lat_name: 'lat'
+  cdo_path: '/path/to/work/miniconda3/envs/emul4climate_nompi/bin/cdo'
+  ncl_path: '/path/to/work/miniconda3/envs/emul4climate_nompi/bin/ncl'
+  ncap2_path: '/path/to/work/miniconda3/envs/emul4climate_nompi/bin/ncap2'

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "AI-boosted rare event sampling to characterize extreme weather"
+authors:
+  - family-names: Lancelin
+    given-names: Amaury
+  - family-names: Wikner
+    given-names: Alexander
+  - family-names: Dubus
+    given-names: Laurent
+  - family-names: Le Priol
+    given-names: "Clément"
+  - family-names: Abbot
+    given-names: Dorian S.
+  - family-names: Bouchet
+    given-names: Freddy
+  - family-names: Hassanzadeh
+    given-names: Pedram
+  - family-names: Weare
+    given-names: Jonathan
+repository-code: "https://github.com/amaurylancelin/AI-RES-public"
+license: MIT
+preferred-citation:
+  type: article
+  title: "AI-boosted rare event sampling to characterize extreme weather"
+  authors:
+    - family-names: Lancelin
+      given-names: Amaury
+    - family-names: Wikner
+      given-names: Alexander
+    - family-names: Dubus
+      given-names: Laurent
+    - family-names: Le Priol
+      given-names: "Clément"
+    - family-names: Abbot
+      given-names: Dorian S.
+    - family-names: Bouchet
+      given-names: Freddy
+    - family-names: Hassanzadeh
+      given-names: Pedram
+    - family-names: Weare
+      given-names: Jonathan
+  journal: "Physical Review Letters"
+  year: 2026
+  doi: "10.1103/b1gc-9c2q"
+ 

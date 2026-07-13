@@ -1,0 +1,31 @@
+# Minimal environment for AI-RES (analysis + experiment drivers).
+# For the exact environment used for the paper (Linux, fully pinned),
+# see aires-lock.yaml.
+name: aires
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - xarray
+  - netcdf4
+  - cftime
+  - matplotlib
+  - seaborn
+  - cartopy
+  - anytree
+  - tqdm
+  - natsort
+  - jupyter
+  - cdo          # command-line tool used by the postprocessor
+  - nco          # ncap2 / ncdump used by the postprocessor
+  - jq           # used by QDMC.sh / AI-DNS.sh
+  - yq           # used by QDMC.sh / AI-DNS.sh
+  - pip
+  - pip:
+      # Only needed to run Pangu-Plasim emulator forecasts (GPU recommended)
+      - torch
+      - ruamel.yaml
+      - wandb

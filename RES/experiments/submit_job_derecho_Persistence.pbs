@@ -1,0 +1,23 @@
+#PBS -S /bin/bash
+#PBS -A YOUR_PROJECT_CODE
+#PBS -q main
+#PBS -l select=3:ncpus=128
+#PBS -l walltime=02:00:00
+#PBS -N exp_Persis
+#PBS -o /path/to/AI-RES/RES/experiments/logs
+#PBS -j oe
+#PBS -m abe
+#PBS -M YOUR_EMAIL
+
+# The code is assuming a fixed number of tasks per node.
+
+cd /path/to/AI-RES/RES/
+echo "PBS_JOBID: $PBS_JOBID"
+echo "Waiting 30 seconds to permit the qstat command to be executed"
+sleep 10 # to permit the qstat command to be executed
+
+EXP_NAME=$EXP_NAME
+dir_config_file="/path/to/AI-RES/RES/experiments/configs/derecho/Persistence/" # Careful: point to the right config subfolder when needed
+path_config_file="${dir_config_file}${EXP_NAME}.json"
+
+bash QDMC.sh $path_config_file

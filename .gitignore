@@ -1,0 +1,31 @@
+# OS / editor artifacts
+.DS_Store
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Compiled model / postprocessor binaries
+*.x
+*.o
+*.mod
+RES/postprocessor2.0/burn7/*/burn7
+
+# Job scheduler logs
+*.OU
+*.ER
+RES/experiments/logs/
+
+# Data files (results shipped in saved_results are the exception)
+*.nc
+!RES/experiments/saved_results/composites/*.nc
+*.sra
+*.npy
+!RES/experiments/saved_results/**/*.npy
+
+# Generated plots
+RES/plots/
